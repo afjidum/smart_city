@@ -1,38 +1,143 @@
-# Smart-City-Complaint-Management-System
+# Smart City Complaint Management System
 
-A simple and modern web-based issue reporting system that allows users to report problems with a title, description, and real-time camera photo attachment.
+A **Smart City Complaint Management System** is a web-based civic issue reporting platform that allows citizens to report problems such as potholes, broken streetlights, garbage overflow, and sewage issues.
 
-This project is built using *HTML, CSS, JavaScript, PHP, and MySQL* and is designed to run on *XAMPP (Apache + MySQL)*.
+Citizens can submit complaints with **title, description, photo, and location**, while municipal departments track and resolve them through a **role-based dashboard**.
+
+This system helps improve **communication between citizens and city authorities** and ensures faster resolution of civic problems.
 
 ---
 
-## Features
+# Features
 
-- Simple and modern user interface
-- Real-time camera capture for issue reporting
+- Modern and responsive user interface
+- Real-time camera capture for complaint reporting
 - Image upload support
-- Separate API structure
+- Complaint status tracking system
+- Department-based issue management
+- Role-based authentication system
 - MySQL database integration
+- Geolocation-based complaint reporting
+- Timestamp-based issue logging
 - Lightweight and easy to run locally
-- Issue storage with timestamp
 
 ---
 
-## Technologies Used
+# Technology Stack
 
-Frontend:
-- HTML
-- CSS
-- JavaScript
+## Frontend
+- HTML5
+- CSS3
+- JavaScript (ES6+)
 - Web Camera API
+- Browser Geolocation API
 
-Backend:
-- PHP
-- MySQL
+## Backend
+- PHP 8.x (RESTful API)
 
-Server Environment:
+## Database
+- MySQL / MariaDB
+
+## Authentication
+- PHP Sessions  
+- `password_hash()` with BCrypt
+
+## Server Environment
 - XAMPP (Apache + MySQL)
 
+## File Storage
+- Server filesystem (`/uploads/`)
+
 ---
 
-## Project Structure
+# Project Structure
+
+
+Smart-City-Complaint-Management-System
+│
+├── api/
+│ ├── login.php
+│ ├── register.php
+│ ├── complaint.php
+│ ├── complaints.php
+│ ├── complaint_status.php
+│ └── admin/
+│ ├── users.php
+│ ├── departments.php
+│ ├── assign_department.php
+│ └── stats.php
+│
+├── uploads/
+│ └── complaint_images
+│
+├── css/
+│ └── styles.css
+│
+├── js/
+│ └── app.js
+│
+├── dashboard.html
+├── index.html
+└── README.md
+
+
+---
+
+# Database Design
+
+## Project Description
+
+The **Smart City Complaint Management System** enables citizens to report civic problems directly to municipal authorities.
+
+Examples of issues reported:
+
+- Road potholes
+- Broken streetlights
+- Garbage overflow
+- Sewage leakage
+- Water supply issues
+
+The system allows **complaint submission, tracking, department assignment, and resolution monitoring**.
+
+---
+
+# User Roles
+
+| Role | Admin Value | Department Value | Capabilities |
+|-----|-----|-----|-----|
+| Citizen | `0` | `-1` | Submit and track complaints |
+| Department Staff | `0` | `>0` | Manage department complaints |
+| Moderator | `1` | Any | Verify complaints |
+| Super Admin | `2` | Any | Full system control |
+
+
+## Departments
+
+| Column | Type | Description |
+|------|------|------|
+| DepartmentID | INT | Primary Key |
+| Name | VARCHAR(100) | Department name |
+| Description | VARCHAR(255) | Department details |
+| Icon | VARCHAR(50) | UI icon |
+| CreatedAt | TIMESTAMP | Creation timestamp |
+
+---
+
+## Complaints
+
+| Column | Type | Description |
+|------|------|------|
+| ComplaintID | INT | Primary Key |
+| UserID | INT | Complaint owner |
+| Category | VARCHAR(100) | Issue category |
+| Description | TEXT | Complaint details |
+| Status | ENUM | Complaint status |
+| Latitude | DECIMAL | Location latitude |
+| Longitude | DECIMAL | Location longitude |
+| Address | VARCHAR(255) | Complaint address |
+| PhotoPath | VARCHAR(255) | Image path |
+| DepartmentID | INT | Assigned department |
+| CreatedAt | TIMESTAMP | Submission time |
+| UpdatedAt | TIMESTAMP | Last update |
+
+---
