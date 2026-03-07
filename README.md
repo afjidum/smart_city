@@ -141,3 +141,13 @@ The system allows **complaint submission, tracking, department assignment, and r
 | UpdatedAt | TIMESTAMP | Last update |
 
 ---
+
+# Entity Relationship Diagram
+
+mermaid
+erDiagram
+    DEPARTMENTS ||--o{ USERS : employs
+    DEPARTMENTS ||--o{ COMPLAINTS : handles
+    USERS ||--o{ COMPLAINTS : submits
+
+---
