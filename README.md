@@ -81,17 +81,26 @@ Smart-City-Complaint-Management-System
 │
 
 ├── uploads/
-│   └── complaint_images
+    └── complaint_images
 │
 ├── css/
+
 │   └── styles.css
+
 │
+
 ├── js/
+
 │   └── app.js
+
 │
+
 ├── dashboard.html
+
 ├── index.html
+
 └── README.md
+
 
 ---
 # Database Design
