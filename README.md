@@ -36,7 +36,7 @@ This system helps improve **communication between citizens and city authorities*
 - PHP 8.x (RESTful API)
 
 ## Database
-- MySQL / MariaDB
+- MySQL
 
 ## Authentication
 - PHP Sessions  
