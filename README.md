@@ -53,19 +53,33 @@ This system helps improve **communication between citizens and city authorities*
 # Project Structure
 
 Smart-City-Complaint-Management-System
+
 │
+
 ├── api/
+
 │   ├── login.php
+
 │   ├── register.php
+
 │   ├── complaint.php
+
 │   ├── complaints.php
+
 │   ├── complaint_status.php
+
 │   └── admin/
+
 │       ├── users.php
+
 │       ├── departments.php
+
 │       ├── assign_department.php
+
 │       └── stats.php
+
 │
+
 ├── uploads/
 │   └── complaint_images
 │
