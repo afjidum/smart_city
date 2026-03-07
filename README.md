@@ -52,37 +52,34 @@ This system helps improve **communication between citizens and city authorities*
 
 # Project Structure
 
-
 Smart-City-Complaint-Management-System
 │
 ├── api/
-│ ├── login.php
-│ ├── register.php
-│ ├── complaint.php
-│ ├── complaints.php
-│ ├── complaint_status.php
-│ └── admin/
-│ ├── users.php
-│ ├── departments.php
-│ ├── assign_department.php
-│ └── stats.php
+│   ├── login.php
+│   ├── register.php
+│   ├── complaint.php
+│   ├── complaints.php
+│   ├── complaint_status.php
+│   └── admin/
+│       ├── users.php
+│       ├── departments.php
+│       ├── assign_department.php
+│       └── stats.php
 │
 ├── uploads/
-│ └── complaint_images
+│   └── complaint_images
 │
 ├── css/
-│ └── styles.css
+│   └── styles.css
 │
 ├── js/
-│ └── app.js
+│   └── app.js
 │
 ├── dashboard.html
 ├── index.html
 └── README.md
 
-
 ---
-
 # Database Design
 
 ## Project Description
