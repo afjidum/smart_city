@@ -162,12 +162,12 @@ The system allows **complaint submission, tracking, department assignment, and r
 
 ---
 
-# Entity Relationship Diagram
+## Entity Relationship Diagram
 
-mermaid
+The following diagram shows the relationships between the main entities in the system: **Departments, Users, and Complaints**.
+
+```mermaid
 erDiagram
     DEPARTMENTS ||--o{ USERS : employs
     DEPARTMENTS ||--o{ COMPLAINTS : handles
     USERS ||--o{ COMPLAINTS : submits
-
----
