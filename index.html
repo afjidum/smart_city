@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart City Complaint Management System - Report civic issues, track complaints, and help improve your city.">
+    <title>Smart City CMS — Login</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="auth-bg"></div>
+    <div class="auth-particles" id="auth-particles"></div>
+    <div class="city-silhouette"></div>
+
+    <!-- Auth Page -->
+    <div class="auth-page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <!-- Brand -->
+                <div class="auth-brand">
+                    <div class="auth-logo">🏙️</div>
+                    <h1>Smart City</h1>
+                    <p>Complaint Management System</p>
+                </div>
+
+                <!-- Form Wrapper (for animations) -->
+                <div class="auth-form-wrapper">
+
+                    <!-- ====== LOGIN VIEW ====== -->
+                    <div id="login-view" class="auth-form">
+                        <!-- Message Box -->
+                        <div id="login-message" class="auth-message hidden"></div>
+
+                        <form id="login-form" autocomplete="on">
+                            <!-- Email / Username -->
+                            <div class="auth-input-group">
+                                <input 
+                                    type="text" 
+                                    id="login-email" 
+                                    class="form-input" 
+                                    placeholder="Email address"
+                                    autocomplete="email"
+                                    required
+                                >
+                                <span class="input-icon">📧</span>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="auth-input-group">
+                                <input 
+                                    type="password" 
+                                    id="login-password" 
+                                    class="form-input" 
+                                    placeholder="Password"
+                                    autocomplete="current-password"
+                                    required
+                                >
+                                <span class="input-icon">🔒</span>
+                                <button type="button" class="password-toggle" id="login-pass-toggle">👁️</button>
+                            </div>
+
+                            <!-- Login Button -->
+                            <button type="submit" class="btn btn-primary btn-full auth-btn">
+                                🔐 Login
+                            </button>
+                        </form>
+
+                        <!-- Divider -->
+                        <div class="auth-divider">
+                            <span>New here?</span>
+                        </div>
+
+                        <!-- Switch to Register -->
+                        <div class="auth-switch">
+                            <p>Don't have an account yet?</p>
+                            <button type="button" class="auth-switch-btn" id="show-register">
+                                ✨ Create Account
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ====== REGISTER VIEW ====== -->
+                    <div id="register-view" class="auth-form hidden">
+                        <!-- Message Box -->
+                        <div id="register-message" class="auth-message hidden"></div>
+
+                        <form id="register-form" autocomplete="on">
+                            <!-- Full Name -->
+                            <div class="auth-input-group">
+                                <input 
+                                    type="text" 
+                                    id="register-name" 
+                                    class="form-input" 
+                                    placeholder="Full Name"
+                                    autocomplete="name"
+                                    required
+                                >
+                                <span class="input-icon">👤</span>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="auth-input-group">
+                                <input 
+                                    type="email" 
+                                    id="register-email" 
+                                    class="form-input" 
+                                    placeholder="Email address"
+                                    autocomplete="email"
+                                    required
+                                >
+                                <span class="input-icon">📧</span>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="auth-input-group">
+                                <input 
+                                    type="password" 
+                                    id="register-password" 
+                                    class="form-input" 
+                                    placeholder="Password (min 6 characters)"
+                                    autocomplete="new-password"
+                                    minlength="6"
+                                    required
+                                >
+                                <span class="input-icon">🔒</span>
+                                <button type="button" class="password-toggle" id="register-pass-toggle">👁️</button>
+                            </div>
+                            <!-- Password Strength Bar -->
+                            <div id="password-strength" class="password-strength">
+                                <div class="strength-bar"></div>
+                                <div class="strength-bar"></div>
+                                <div class="strength-bar"></div>
+                                <div class="strength-bar"></div>
+                            </div>
+                            <div id="strength-text" class="strength-text"></div>
+
+                            <!-- Confirm Password -->
+                            <div class="auth-input-group" style="margin-top: var(--space-5);">
+                                <input 
+                                    type="password" 
+                                    id="register-confirm" 
+                                    class="form-input" 
+                                    placeholder="Confirm Password"
+                                    autocomplete="new-password"
+                                    required
+                                >
+                                <span class="input-icon">🔒</span>
+                                <span class="match-indicator" id="match-indicator"></span>
+                            </div>
+
+                            <!-- Register Button -->
+                            <button type="submit" class="btn btn-success btn-full auth-btn">
+                                🚀 Create Account
+                            </button>
+                        </form>
+
+                        <!-- Switch to Login -->
+                        <div class="auth-switch">
+                            <p>Already have an account?</p>
+                            <button type="button" class="auth-switch-btn" id="show-login">
+                                ← Back to Login
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

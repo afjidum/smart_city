@@ -1,0 +1,451 @@
+/* ====================================
+   AUTH PAGE STYLES - Login / Register
+   ==================================== */
+
+/* Animated Gradient Background */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-6);
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-primary);
+}
+
+.auth-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+.auth-bg::before {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background: conic-gradient(from 0deg at 50% 50%,
+            var(--primary-900) 0deg,
+            var(--bg-primary) 60deg,
+            #0c1445 120deg,
+            var(--primary-800) 180deg,
+            var(--bg-primary) 240deg,
+            #0a1128 300deg,
+            var(--primary-900) 360deg);
+    animation: authBgRotate 30s linear infinite;
+    opacity: 0.4;
+}
+
+.auth-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 40%,
+            rgba(99, 102, 241, 0.08) 0%,
+            transparent 50%), radial-gradient(circle at 70% 60%,
+            rgba(16, 185, 129, 0.06) 0%,
+            transparent 50%);
+}
+
+@keyframes authBgRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Floating Particles */
+.auth-particles {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--primary-400);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: particleFloat linear infinite;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.3;
+    }
+
+    90% {
+        opacity: 0.3;
+    }
+
+    100% {
+        transform: translateY(-100px) scale(1);
+        opacity: 0;
+    }
+}
+
+/* City Silhouette */
+.city-silhouette {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    z-index: 1;
+    opacity: 0.15;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200' fill='%236366f1'%3E%3Cpath d='M0 200V120h20V80h30v40h20V60h20v60h40V40h20v80h30V100h20v20h40V80h20V40h20v60h40V20h20v100h30V80h20v40h40V60h20v60h20V100h40V60h20v60h30V40h20v80h40V80h20v40h20V60h40v60h20V80h20v40h40V20h20v100h20V60h40v60h30V80h20v40h40V40h20v80h20V60h40v60h20V80h30v40h20V40h20v80h40V60h20v60h20V100h40V60h20v60h30v80H0z'/%3E%3C/svg%3E") repeat-x bottom;
+    background-size: 1440px 200px;
+}
+
+/* Auth Container */
+.auth-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 480px;
+    perspective: 1000px;
+}
+
+/* Auth Card */
+.auth-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-10);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-xl), 0 0 60px rgba(99, 102, 241, 0.1);
+    animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+    position: relative;
+}
+
+.auth-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-500), var(--accent-500), var(--cyan-500));
+    background-size: 200% auto;
+    animation: gradientShift 3s linear infinite;
+}
+
+/* Logo/Brand */
+.auth-brand {
+    text-align: center;
+    margin-bottom: var(--space-8);
+}
+
+.auth-logo {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto var(--space-4);
+    background: linear-gradient(135deg, var(--primary-500), var(--accent-500));
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: var(--shadow-glow);
+    animation: float 4s ease-in-out infinite;
+}
+
+.auth-brand h1 {
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--text-primary), var(--primary-300));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.auth-brand p {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    margin-top: var(--space-1);
+}
+
+/* Auth Forms */
+.auth-form-wrapper {
+    position: relative;
+    overflow: hidden;
+    min-height: 280px;
+}
+
+.auth-form {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+}
+
+.auth-form.slide-left {
+    animation: slideLeft 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.auth-form.slide-right {
+    animation: slideRight 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.auth-form.slide-in-left {
+    animation: slideInFromLeft 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.auth-form.slide-in-right {
+    animation: slideInFromRight 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideLeft {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+}
+
+@keyframes slideRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+@keyframes slideInFromLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInFromRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Auth form input with icons */
+.auth-input-group {
+    position: relative;
+    margin-bottom: var(--space-5);
+}
+
+.auth-input-group .input-icon {
+    position: absolute;
+    left: var(--space-4);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: var(--text-lg);
+    transition: color var(--transition-normal);
+    z-index: 1;
+}
+
+.auth-input-group .form-input {
+    padding-left: calc(var(--space-4) + 28px);
+    height: 52px;
+    font-size: var(--text-base);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+}
+
+.auth-input-group .form-input:focus {
+    border-color: var(--primary-400);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.auth-input-group .form-input:focus+.input-icon,
+.auth-input-group .form-input:focus~.input-icon {
+    color: var(--primary-400);
+}
+
+.auth-btn {
+    height: 52px;
+    font-size: var(--text-base);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: var(--space-4);
+}
+
+/* Password strength */
+.password-strength {
+    margin-top: var(--space-2);
+    display: flex;
+    gap: var(--space-1);
+}
+
+.strength-bar {
+    flex: 1;
+    height: 3px;
+    border-radius: var(--radius-full);
+    background: var(--border-color);
+    transition: background var(--transition-normal);
+}
+
+.strength-bar.active-weak {
+    background: var(--red-400);
+}
+
+.strength-bar.active-fair {
+    background: var(--amber-400);
+}
+
+.strength-bar.active-good {
+    background: var(--cyan-400);
+}
+
+.strength-bar.active-strong {
+    background: var(--accent-400);
+}
+
+.strength-text {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-top: var(--space-1);
+    text-align: right;
+}
+
+/* Password match indicator */
+.match-indicator {
+    position: absolute;
+    right: var(--space-4);
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: var(--text-lg);
+    transition: all var(--transition-fast);
+}
+
+/* Auth divider */
+.auth-divider {
+    text-align: center;
+    margin: var(--space-6) 0;
+    position: relative;
+}
+
+.auth-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.auth-divider span {
+    position: relative;
+    background: var(--bg-card);
+    padding: 0 var(--space-4);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+/* Auth switch (login <-> register) */
+.auth-switch {
+    text-align: center;
+    margin-top: var(--space-6);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border-color);
+}
+
+.auth-switch p {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.auth-switch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: none;
+    border: none;
+    color: var(--primary-400);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-normal);
+    margin-top: var(--space-2);
+}
+
+.auth-switch-btn:hover {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--primary-300);
+}
+
+/* Error/Info messages */
+.auth-message {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-5);
+    animation: slideUp 0.3s ease;
+}
+
+.auth-message-error {
+    background: rgba(248, 113, 113, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.2);
+    color: var(--red-400);
+}
+
+.auth-message-success {
+    background: rgba(34, 211, 153, 0.1);
+    border: 1px solid rgba(34, 211, 153, 0.2);
+    color: var(--accent-400);
+}
+
+.auth-message-warning {
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.2);
+    color: var(--amber-400);
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+    .auth-card {
+        padding: var(--space-6);
+        border-radius: var(--radius-xl);
+    }
+
+    .auth-brand h1 {
+        font-size: var(--text-xl);
+    }
+}
