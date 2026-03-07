@@ -189,3 +189,19 @@ stateDiagram-v2
     Resolved --> [*]
     Rejected --> [*]
 ```
+
+## System Rules & Security Policies
+
+The following rules define how data access, security, and system behavior are managed within the **Smart City Complaint Management System**.
+
+| Rule | Implementation |
+|-----|-----|
+| Citizens can view only their own complaints | Complaints are filtered using `UserID` matching the logged-in user session |
+| Department staff can view only complaints assigned to their department | Data filtered using `DepartmentID` linked to the staff member |
+| Administrators can access all complaints | No department or user filtering applied |
+| Only verified users are allowed to log in | Login allowed only when `Verified = 1` |
+| Deleting a user automatically removes their complaints | Implemented using `ON DELETE CASCADE` in the database |
+| Removing a department unassigns its complaints | Implemented using `ON DELETE SET NULL` for `DepartmentID` |
+| User passwords are stored securely | Passwords hashed using PHP `password_hash()` (BCrypt) |
+| Maximum file upload size for complaint images | Limited to **5 MB** |
+| Allowed image formats for uploads | `JPG`, `PNG`, `GIF`, `WEBP` |
