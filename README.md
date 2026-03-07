@@ -205,3 +205,74 @@ The following rules define how data access, security, and system behavior are ma
 | User passwords are stored securely | Passwords hashed using PHP `password_hash()` (BCrypt) |
 | Maximum file upload size for complaint images | Limited to **5 MB** |
 | Allowed image formats for uploads | `JPG`, `PNG`, `GIF`, `WEBP` |
+
+----
+
+## Installation Guide
+
+Follow these steps to run the **Smart City Complaint Management System** locally using **XAMPP**.
+
+### 1. Clone the Repository
+
+Open your terminal and run:
+
+\`\`\`bash
+git clone https://github.com/yourusername/Smart-City-Complaint-Management-System.git
+\`\`\`
+
+---
+
+### 2. Move the Project to XAMPP
+
+Copy or move the cloned project folder into the **XAMPP htdocs directory**.
+
+Example path:
+
+\`\`\`text
+xampp/htdocs/Smart-City-Complaint-Management-System
+\`\`\`
+
+---
+
+### 3. Start XAMPP Services
+
+Open the **XAMPP Control Panel** and start the following services:
+
+- Apache
+- MySQL
+
+---
+
+### 4. Create the Database
+
+1. Open **phpMyAdmin** in your browser:
+
+\`\`\`
+http://localhost/phpmyadmin
+\`\`\`
+
+2. Create a new database:
+
+\`\`\`
+smart_city_db
+\`\`\`
+
+3. Import the **SQL schema file** included in the project.
+
+---
+
+### 5. Run the Application
+
+Open your browser and visit:
+
+\`\`\`
+http://localhost/Smart-City-Complaint-Management-System
+\`\`\`
+
+The Smart City Complaint Management System should now be running locally.
+
+---
+
+## Project Status
+
+This project was developed for **academic and educational purposes**.
