@@ -171,10 +171,12 @@ erDiagram
     DEPARTMENTS ||--o{ USERS : employs
     DEPARTMENTS ||--o{ COMPLAINTS : handles
     USERS ||--o{ COMPLAINTS : submits
+```
 
 ## Complaint Status Lifecycle
 
 The complaint in the system follows a structured lifecycle from submission to resolution or rejection.
+
 
 ```mermaid
 stateDiagram-v2
@@ -186,3 +188,4 @@ stateDiagram-v2
     InProgress --> Rejected : Cannot Resolve
     Resolved --> [*]
     Rejected --> [*]
+```
